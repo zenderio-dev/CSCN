@@ -1,0 +1,16 @@
+Приложенный реестр
+> python check_registry.py https://example.com/
+1. URL https://example.com/: не найден в реестре
+2. Домен example.com: не найден в реестре
+3. IP-адреса:
+   104.20.23.154: не найден в реестре
+   172.66.147.243: не найден в реестре
+
+Учебный реестр с совпадениями по URL, домену и IP
+> python check_registry.py --registry register-demo.zip
+Введите URL: http://localhost/demo
+1. URL http://localhost/demo: найден в реестре
+2. Домен localhost: найден в реестре (localhost)
+3. IP-адреса:
+   127.0.0.1: найден в реестре
+   ::1: найден в реестре
