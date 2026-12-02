@@ -1,0 +1,18 @@
+set daemon 3
+set pidfile /opt/monit-cscn/monit.pid
+set idfile /opt/monit-cscn/monit.id
+set statefile /opt/monit-cscn/monit.state
+
+set mailserver 127.0.0.1 port 12525
+set mail-format {
+    from: monit@monit.test
+    subject: Monit: $SERVICE $EVENT
+    message: $DESCRIPTION
+}
+
+check process nginx-lab with pidfile /opt/monit-cscn/nginx.pid
+    start program = "/usr/sbin/nginx -e stderr -p /opt/monit-cscn/ -c nginx.conf"
+    stop program = "/usr/sbin/nginx -e stderr -p /opt/monit-cscn/ -c nginx.conf -s quit"
+    if does not exist then restart
+    if failed host 127.0.0.1 port 18080 protocol http request / then restart
+    alert admin@monit.test only on { nonexist, connection }
