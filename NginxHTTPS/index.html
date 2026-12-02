@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cscn-nginx.test — учебный сайт Nginx</title>
+  <style>
+    body { font: 1.125rem system-ui, sans-serif; color: #17283b; background: #edf4fa; margin: 0; padding: 10vh 6vw; }
+    main { max-width: 40rem; margin: auto; padding: 2rem; background: white; border-radius: 1rem; }
+    h1 { margin-top: 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>cscn-nginx.test</h1>
+    <p>Учебная страница Nginx в Ubuntu WSL.</p>
+    <p id="connection">Адрес подключения показан в строке браузера.</p>
+  </main>
+  <script>
+    const connection = document.querySelector('#connection');
+    connection.textContent = location.protocol === 'https:'
+      ? 'Подключение по HTTPS.'
+      : 'Подключение по HTTP.';
+  </script>
+</body>
+</html>
