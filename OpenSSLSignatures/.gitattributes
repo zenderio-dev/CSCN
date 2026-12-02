@@ -1,0 +1,3 @@
+/message.txt -text
+*.sh text eol=lf
+*.sig binary
