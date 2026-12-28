@@ -1,0 +1,9 @@
+CREATE DATABASE cscn_load_test CHARACTER SET utf8mb4;
+
+CREATE TABLE cscn_load_test.movies (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    release_year SMALLINT UNSIGNED NOT NULL,
+    genre VARCHAR(20) NOT NULL,
+    duration_minutes SMALLINT UNSIGNED NOT NULL
+) ENGINE = InnoDB;

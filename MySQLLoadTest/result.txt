@@ -1,0 +1,9 @@
+$ php insert.php
+Rows inserted: 10000
+Insertion and commit time: 1.084 s
+$ mysql --defaults-file=/home/max/.config/cscn-mysql-load-test.cnf --table '--execute=SELECT COUNT(*) AS row_count FROM movies;'
++-----------+
+| row_count |
++-----------+
+|     10000 |
++-----------+
