@@ -1,0 +1,10 @@
++------------------+--------------+------+-----+---------+------------------+
+| Field            | Type         | Null | Key | Default | Extra            |
++------------------+--------------+------+-----+---------+------------------+
+| id               | int unsigned | NO   | PRI | NULL    | auto_increment   |
+| started_at       | datetime     | NO   |     | NULL    |                  |
+| ended_at         | datetime     | NO   |     | NULL    |                  |
+| duration_seconds | int unsigned | NO   |     | NULL    | STORED GENERATED |
+| caller_number    | char(4)      | NO   |     | NULL    |                  |
+| callee_number    | char(4)      | NO   |     | NULL    |                  |
++------------------+--------------+------+-----+---------+------------------+
